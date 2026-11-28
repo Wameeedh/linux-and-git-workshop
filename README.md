@@ -4,7 +4,6 @@ Main entry point: workshop overview, navigation, learning paths, requirements an
 
 ## Structure
 
-- [announcements/](announcements/) - Important announcements and updates
 - [getting-started/](getting-started/) - Prerequisites, installation and setup guides
 - [sessions/](sessions/) - Materials organized by actual workshop sessions
 - [self-learning/](self-learning/) - Complete learning path for independent learners
