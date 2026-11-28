@@ -1,0 +1,579 @@
+================================================================================
+SESSION 1: LINUX ARCHITECTURE & TERMINAL MASTERY
+WAMEEDH Linux Workshop V2.0 · Foundation Track
+WAMEEDH Scientific Club · IGEE Boumerdes · Engineering Excellence
+================================================================================
+
+
+--- [ SYSTEM INFORMATION ] ---
+COMMAND : uname -srmo
+PURPOSE : Print kernel name, release, machine architecture, and OS
+EXAMPLE : uname -srmo
+----------------------------------------
+COMMAND : whoami
+PURPOSE : Print current effective username
+EXAMPLE : whoami
+----------------------------------------
+COMMAND : hostname
+PURPOSE : Print system network identifier
+EXAMPLE : hostname
+----------------------------------------
+
+--- [ DIRECTORY NAVIGATION ] ---
+COMMAND : pwd
+PURPOSE : Print working directory (absolute path)
+EXAMPLE : pwd
+----------------------------------------
+COMMAND : ls
+PURPOSE : List directory contents
+EXAMPLE : ls
+----------------------------------------
+COMMAND : ls -l
+PURPOSE : Long format listing (permissions, owner, size, date)
+EXAMPLE : ls -l
+----------------------------------------
+COMMAND : ls -a
+PURPOSE : List all entries including hidden files (starting with .)
+EXAMPLE : ls -a
+----------------------------------------
+COMMAND : ls -lh
+PURPOSE : Long listing with human-readable file sizes (K, M, G)
+EXAMPLE : ls -lh
+----------------------------------------
+COMMAND : ls /
+PURPOSE : Inspect root directory of the Linux filesystem
+EXAMPLE : ls /
+----------------------------------------
+COMMAND : cd <dir>
+PURPOSE : Change current working directory to specified path
+EXAMPLE : cd projects/robot
+----------------------------------------
+COMMAND : cd ..
+PURPOSE : Navigate up one level to parent directory
+EXAMPLE : cd ..
+----------------------------------------
+COMMAND : cd ~
+PURPOSE : Navigate to current user's home directory (/home/wameedh)
+EXAMPLE : cd ~
+----------------------------------------
+COMMAND : cd -
+PURPOSE : Jump back to previous working directory
+EXAMPLE : cd -
+----------------------------------------
+
+--- [ FILE & FOLDER SURGERY ] ---
+COMMAND : touch <file>
+PURPOSE : Create empty file or update existing file timestamp
+EXAMPLE : touch main.c README.md
+----------------------------------------
+COMMAND : mkdir <dir>
+PURPOSE : Create a new directory
+EXAMPLE : mkdir project
+----------------------------------------
+COMMAND : mkdir -p <path>
+PURPOSE : Create parent and nested subdirectories recursively
+EXAMPLE : mkdir -p app/src/core
+----------------------------------------
+COMMAND : cp <src> <dst>
+PURPOSE : Copy file from source to destination
+EXAMPLE : cp config.txt config.bak
+----------------------------------------
+COMMAND : cp -r <src> <dst>
+PURPOSE : Recursively copy entire folder and its contents
+EXAMPLE : cp -r src/ backup/
+----------------------------------------
+COMMAND : mv <src> <dst>
+PURPOSE : Move or rename file or directory
+EXAMPLE : mv old.txt new.txt
+----------------------------------------
+COMMAND : rm <file>
+PURPOSE : Permanently delete file (unrecoverable)
+EXAMPLE : rm temp.txt
+----------------------------------------
+COMMAND : rm -r <dir>
+PURPOSE : Recursively delete directory and its contents
+EXAMPLE : rm -r build/
+----------------------------------------
+COMMAND : rm -ri <dir>
+PURPOSE : Safe interactive recursive delete with prompt for each file
+EXAMPLE : rm -ri old_data/
+----------------------------------------
+
+--- [ READING FILES ] ---
+COMMAND : cat <file>
+PURPOSE : Concatenate and display entire file content to terminal
+EXAMPLE : cat /etc/os-release
+----------------------------------------
+COMMAND : head -n <N> <file>
+PURPOSE : Display the first N lines of a file
+EXAMPLE : head -n 5 /etc/passwd
+----------------------------------------
+COMMAND : tail -n <N> <file>
+PURPOSE : Display the last N lines of a file
+EXAMPLE : tail -n 5 /var/log/syslog
+----------------------------------------
+COMMAND : less <file>
+PURPOSE : Interactive scrollable reader (Space=page down, q=quit)
+EXAMPLE : less /etc/services
+----------------------------------------
+
+--- [ TERMINAL EDITOR ] ---
+COMMAND : nano <file>
+PURPOSE : Beginner-friendly terminal text editor (Ctrl+O=save, Ctrl+X=exit)
+EXAMPLE : nano script.sh
+----------------------------------------
+
+--- [ PIPES & FILTERS ] ---
+COMMAND : | (pipe)
+PURPOSE : Feed output of first command as input to next command in memory
+EXAMPLE : command1 | command2
+----------------------------------------
+COMMAND : grep "<pattern>" <file>
+PURPOSE : Search file line-by-line for matching text
+EXAMPLE : grep "wameedh" /etc/passwd
+----------------------------------------
+COMMAND : grep -i "<pattern>"
+PURPOSE : Case-insensitive pattern search
+EXAMPLE : grep -i "error" log.txt
+----------------------------------------
+COMMAND : ps aux | grep <name>
+PURPOSE : Filter active running processes by application name
+EXAMPLE : ps aux | grep firefox
+----------------------------------------
+COMMAND : ls -1 /bin | wc -l
+PURPOSE : Count total installed system utilities in /bin
+EXAMPLE : ls -1 /bin | wc -l
+----------------------------------------
+COMMAND : cat /etc/passwd | cut -d: -f1 | sort | head -n 4
+PURPOSE : Extract usernames, sort alphabetically, and show top 4
+EXAMPLE : cat /etc/passwd | cut -d: -f1 | sort | head -n 4
+----------------------------------------
+
+--- [ PERMISSIONS ] ---
+COMMAND : chmod 755 <file/dir>
+PURPOSE : Set permissions: Owner rwx (7), Group r-x (5), Others r-x (5)
+EXAMPLE : chmod 755 sys_check.sh
+----------------------------------------
+COMMAND : chmod 644 <file>
+PURPOSE : Set permissions: Owner rw- (6), Group r-- (4), Others r-- (4)
+EXAMPLE : chmod 644 document.txt
+----------------------------------------
+COMMAND : chmod +x <script.sh>
+PURPOSE : Add execute permission for everyone
+EXAMPLE : chmod +x sys_check.sh
+----------------------------------------
+COMMAND : chown <user>:<group> <file>
+PURPOSE : Change file ownership (requires root privileges with sudo)
+EXAMPLE : sudo chown wameedh:wameedh file.txt
+----------------------------------------
+
+--- [ PACKAGE MANAGEMENT ] ---
+COMMAND : sudo apt update
+PURPOSE : Ubuntu/Debian: Synchronize package index from repositories
+EXAMPLE : sudo apt update
+----------------------------------------
+COMMAND : sudo apt install -y <pkg>
+PURPOSE : Ubuntu/Debian: Download and install software package
+EXAMPLE : sudo apt install -y htop tree
+----------------------------------------
+COMMAND : sudo apt remove <pkg>
+PURPOSE : Ubuntu/Debian: Uninstall software package
+EXAMPLE : sudo apt remove htop
+----------------------------------------
+COMMAND : sudo pacman -Syu
+PURPOSE : Arch/CachyOS: Refresh databases and update entire system
+EXAMPLE : sudo pacman -Syu
+----------------------------------------
+COMMAND : sudo pacman -S <pkg>
+PURPOSE : Arch/CachyOS: Install software package
+EXAMPLE : sudo pacman -S htop tree
+----------------------------------------
+COMMAND : sudo dnf install <pkg>
+PURPOSE : Fedora: Install software package
+EXAMPLE : sudo dnf install htop tree
+----------------------------------------
+
+================================================================================
+SESSION 1 HANDS-ON LAB: DIAGNOSTIC SHELL SCRIPT (ZERO REDIRECTION)
+================================================================================
+1. Create lab folder: mkdir -p ~/wameedh_lab/bin && cd ~/wameedh_lab/bin
+2. Open text editor: nano sys_check.sh
+3. Type the following script directly in nano:
+   #!/bin/bash
+   echo "=== WAMEEDH SYSTEM TELEMETRY ==="
+   uname -srmo
+   uptime
+   free -h
+   df -h /
+4. Save and exit nano: Press Ctrl+O, press Enter, then press Ctrl+X
+5. Grant execute permission: chmod +x sys_check.sh
+6. Run the script: ./sys_check.sh
+
+================================================================================
+KEEP THE SPARK ALIVE · https://github.com/Wameeedh
+================================================================================
+================================================================================
+SESSION 2: NETWORKING, REMOTE SSH & PHONE MISSIONS
+WAMEEDH Linux Workshop V2.0 · Infrastructure Track
+WAMEEDH Scientific Club · IGEE Boumerdes · Engineering Excellence
+================================================================================
+
+
+--- [ NETWORK INSPECTION ] ---
+COMMAND : ip a
+PURPOSE : Display all network interfaces, link status, and assigned IPv4 addresses
+EXAMPLE : ip a (look at wlan0 / eth0)
+----------------------------------------
+COMMAND : ip route
+PURPOSE : Display kernel routing table and identify default gateway (after 'default via')
+EXAMPLE : ip route
+----------------------------------------
+
+--- [ NETWORK DIAGNOSTICS ] ---
+COMMAND : ping -c 3 127.0.0.1
+PURPOSE : Ping Ladder Step 1: Test local loopback / kernel TCP/IP stack
+EXAMPLE : ping -c 3 127.0.0.1
+----------------------------------------
+COMMAND : ping -c 3 <gateway>
+PURPOSE : Ping Ladder Step 2: Test connection to Wi-Fi router / phone hotspot
+EXAMPLE : ping -c 3 192.168.43.1
+----------------------------------------
+COMMAND : ping -c 3 8.8.8.8
+PURPOSE : Ping Ladder Step 3: Test internet routing / IP transit without DNS
+EXAMPLE : ping -c 3 8.8.8.8
+----------------------------------------
+COMMAND : ping -c 3 google.com
+PURPOSE : Ping Ladder Step 4: Test end-to-end domain name resolution
+EXAMPLE : ping -c 3 google.com
+----------------------------------------
+
+--- [ DNS RESOLUTION ] ---
+COMMAND : nslookup <domain>
+PURPOSE : Query DNS nameserver for IP address associated with hostname
+EXAMPLE : nslookup google.com
+----------------------------------------
+COMMAND : dig <domain>
+PURPOSE : Detailed DNS query tool displaying full answer section and TTL
+EXAMPLE : dig google.com
+----------------------------------------
+
+--- [ WEB SERVER ] ---
+COMMAND : python3 -m http.server 8000
+PURPOSE : Launch instant HTTP web server on port 8000 serving current directory
+EXAMPLE : python3 -m http.server 8000
+----------------------------------------
+COMMAND : Browser: http://localhost:8000
+PURPOSE : Access local Python web server from laptop browser
+EXAMPLE : http://localhost:8000
+----------------------------------------
+COMMAND : Browser: http://<laptop-ip>:8000
+PURPOSE : Access laptop Python web server from phone browser over hotspot
+EXAMPLE : http://192.168.43.50:8000
+----------------------------------------
+
+--- [ SSH SETUP (UBUNTU/DEBIAN) ] ---
+COMMAND : sudo apt install -y openssh-server
+PURPOSE : Install OpenSSH server daemon on laptop
+EXAMPLE : sudo apt install -y openssh-server
+----------------------------------------
+COMMAND : sudo systemctl status ssh
+PURPOSE : Verify SSH server daemon service is active and running
+EXAMPLE : sudo systemctl status ssh
+----------------------------------------
+
+--- [ SSH SETUP (ARCH/CACHYOS) ] ---
+COMMAND : sudo pacman -S --needed openssh
+PURPOSE : Install OpenSSH on Arch Linux / CachyOS
+EXAMPLE : sudo pacman -S --needed openssh
+----------------------------------------
+COMMAND : sudo systemctl enable --now sshd
+PURPOSE : Enable and immediately start SSH service on Arch
+EXAMPLE : sudo systemctl enable --now sshd
+----------------------------------------
+
+--- [ SSH SETUP (TERMUX PHONE) ] ---
+COMMAND : pkg install openssh
+PURPOSE : Install OpenSSH client and tools inside Android Termux
+EXAMPLE : pkg install openssh
+----------------------------------------
+
+--- [ SSH REMOTE LOGIN ] ---
+COMMAND : ssh <user>@<ip>
+PURPOSE : Connect to remote Linux system over encrypted port 22
+EXAMPLE : ssh wameedh@192.168.43.50
+----------------------------------------
+COMMAND : yes (first-time prompt)
+PURPOSE : Type full word 'yes' when prompted to accept remote host ECDSA/ED25519 fingerprint
+EXAMPLE : yes
+----------------------------------------
+COMMAND : exit
+PURPOSE : Close and terminate remote SSH session
+EXAMPLE : exit
+----------------------------------------
+
+--- [ SSH KEY AUTHENTICATION ] ---
+COMMAND : ssh-keygen -t ed25519
+PURPOSE : Generate modern, tamper-resistant 256-bit Ed25519 SSH key pair
+EXAMPLE : ssh-keygen -t ed25519
+----------------------------------------
+COMMAND : cat ~/.ssh/id_ed25519.pub
+PURPOSE : Print public key text (safe to share; copy to remote authorized_keys)
+EXAMPLE : cat ~/.ssh/id_ed25519.pub
+----------------------------------------
+COMMAND : ssh-copy-id <user>@<ip>
+PURPOSE : Append public key to remote host's ~/.ssh/authorized_keys file
+EXAMPLE : ssh-copy-id wameedh@192.168.43.50
+----------------------------------------
+
+--- [ PHONE MISSION 1 ] ---
+COMMAND : ssh <user>@<laptop-ip>
+PURPOSE : Open interactive remote shell on laptop from phone
+EXAMPLE : ssh wameedh@192.168.43.50
+----------------------------------------
+COMMAND : uptime
+PURPOSE : Check laptop uptime and load average over phone SSH session
+EXAMPLE : uptime
+----------------------------------------
+COMMAND : ./wameedh_lab/bin/sys_check.sh
+PURPOSE : Run Session 1 diagnostic script remotely from phone
+EXAMPLE : ./wameedh_lab/bin/sys_check.sh
+----------------------------------------
+
+--- [ PHONE MISSION 2 ] ---
+COMMAND : ssh <user>@<ip> 'espeak-ng "Hello from my phone"'
+PURPOSE : Make laptop speak text out loud from phone (single quotes protect speech string)
+EXAMPLE : ssh wameedh@192.168.43.50 'espeak-ng "Hello from my phone"'
+----------------------------------------
+COMMAND : ssh <user>@<ip> 'notify-send "Message from my phone"'
+PURPOSE : Display desktop GUI notification on laptop from phone
+EXAMPLE : ssh wameedh@192.168.43.50 'notify-send "Message from my phone"'
+----------------------------------------
+COMMAND : ssh <user>@<ip> 'espeak-ng "..." && notify-send "..."'
+PURPOSE : Execute chained speech and GUI notification together on laptop
+EXAMPLE : ssh wameedh@192.168.43.50 'espeak-ng "Wameedh" && notify-send "Complete"'
+----------------------------------------
+
+--- [ PHONE MISSION 3 ] ---
+COMMAND : ssh <partner>@<ip> 'espeak-ng "..." && notify-send "..."'
+PURPOSE : Peer challenge: Remote control partner's laptop from your phone
+EXAMPLE : ssh student@192.168.43.51 'espeak-ng "Hello, I am Ayoub" && notify-send "Done"'
+----------------------------------------
+
+--- [ PHONE MISSION BONUS ] ---
+COMMAND : ssh <user>@<ip> 'figlet WAMEEDH'
+PURPOSE : Print large ASCII banner text on phone
+EXAMPLE : ssh wameedh@192.168.43.50 'figlet WAMEEDH'
+----------------------------------------
+COMMAND : ssh <user>@<ip> 'cowsay "SSH works over the air"'
+PURPOSE : Print talking cow ASCII banner
+EXAMPLE : ssh wameedh@192.168.43.50 'cowsay "SSH works"'
+----------------------------------------
+COMMAND : ssh -t <user>@<ip> sl
+PURPOSE : Run full-screen steam locomotive animation (-t allocates pseudo-terminal BEFORE host)
+EXAMPLE : ssh -t wameedh@192.168.43.50 sl
+----------------------------------------
+COMMAND : ssh -t <user>@<ip> htop
+PURPOSE : Live interactive CPU & memory telemetry monitor on phone (-t required, q to quit)
+EXAMPLE : ssh -t wameedh@192.168.43.50 htop
+----------------------------------------
+
+================================================================================
+SESSION 2 RULES & SETUP: PHONE MOBILE HOTSPOT SSH
+================================================================================
+1. Network Setup: Turn on Mobile Hotspot on phone. Laptop connects ONLY to this hotspot.
+2. Identify Coordinates: On laptop, run 'ip a' to find laptop IP (e.g., 192.168.43.x or 172.20.10.x).
+3. Gateway Check: Run 'ip route' - the IP after 'default via' is your phone.
+4. Pre-requisite packages: sudo apt install -y openssh-server espeak-ng cowsay figlet libnotify-bin sl htop
+5. Quoting Rule: Always wrap remote commands in OUTER single quotes: 'espeak-ng "..."'.
+6. Safety Rule: Only run commands on your own or authorized partner's laptop. Never run shutdown/reboot/rm.
+
+================================================================================
+KEEP THE SPARK ALIVE · https://github.com/Wameeedh
+================================================================================
+================================================================================
+SESSION 3: GIT, GITHUB & COLLABORATIVE ENGINEERING
+WAMEEDH Linux Workshop V2.0 · Collaboration Track
+WAMEEDH Scientific Club · IGEE Boumerdes · Engineering Excellence
+================================================================================
+
+
+--- [ IDENTITY SETUP ] ---
+COMMAND : git config --global user.name "<Name>"
+PURPOSE : Set committer author name recorded in all future snapshots
+EXAMPLE : git config --global user.name "Your Name"
+----------------------------------------
+COMMAND : git config --global user.email "<email>"
+PURPOSE : Set committer email (must match your GitHub registered email)
+EXAMPLE : git config --global user.email "you@example.com"
+----------------------------------------
+COMMAND : git config --global init.defaultBranch main
+PURPOSE : Set initial branch name to modern standard 'main'
+EXAMPLE : git config --global init.defaultBranch main
+----------------------------------------
+COMMAND : git config --list
+PURPOSE : Inspect all globally and locally configured Git settings
+EXAMPLE : git config --list
+----------------------------------------
+
+--- [ REPO INITIALIZATION ] ---
+COMMAND : git init
+PURPOSE : Initialize new empty Git repository in current directory (creates hidden .git/)
+EXAMPLE : git init
+----------------------------------------
+
+--- [ REPO STATUS ] ---
+COMMAND : git status
+PURPOSE : Display state of working tree: untracked, modified, and staged files
+EXAMPLE : git status
+----------------------------------------
+
+--- [ STAGING AREA ] ---
+COMMAND : git add <file>
+PURPOSE : Stage specific modified or new file for next snapshot
+EXAMPLE : git add main.c
+----------------------------------------
+COMMAND : git add .
+PURPOSE : Stage all changes and new files across entire repository
+EXAMPLE : git add .
+----------------------------------------
+
+--- [ COMMITS ] ---
+COMMAND : git commit -m "<message>"
+PURPOSE : Record staged snapshot with descriptive commit message (feat, fix, docs)
+EXAMPLE : git commit -m "feat: initial scaffolding"
+----------------------------------------
+COMMAND : git commit -am "<message>"
+PURPOSE : Shortcut: Stage all modified tracked files and commit in one step
+EXAMPLE : git commit -am "fix: calibrate sensor threshold"
+----------------------------------------
+
+--- [ HISTORY INSPECTION ] ---
+COMMAND : git log
+PURPOSE : Show full chronological commit history with author, date, and commit SHA
+EXAMPLE : git log
+----------------------------------------
+COMMAND : git log --oneline
+PURPOSE : Compact commit history displaying 7-character short SHA and message
+EXAMPLE : git log --oneline
+----------------------------------------
+COMMAND : git log --oneline --graph --all
+PURPOSE : Visualize ASCII branching, merging, and commit ancestry tree
+EXAMPLE : git log --oneline --graph --all
+----------------------------------------
+
+--- [ DIFF INSPECTION ] ---
+COMMAND : git diff
+PURPOSE : Show exact unstaged line-by-line differences in working directory
+EXAMPLE : git diff
+----------------------------------------
+COMMAND : git diff --staged
+PURPOSE : Show differences staged for next commit against last snapshot
+EXAMPLE : git diff --staged
+----------------------------------------
+
+--- [ BRANCHING ] ---
+COMMAND : git branch
+PURPOSE : List all local branches (* indicates currently checked-out branch)
+EXAMPLE : git branch
+----------------------------------------
+COMMAND : git branch <name>
+PURPOSE : Create new branch pointing to current commit without switching to it
+EXAMPLE : git branch feature/motor
+----------------------------------------
+COMMAND : git switch <name>
+PURPOSE : Switch to existing branch (modern replacement for git checkout)
+EXAMPLE : git switch main
+----------------------------------------
+COMMAND : git switch -c <name>
+PURPOSE : Create new branch and switch to it immediately
+EXAMPLE : git switch -c feature/sensors
+----------------------------------------
+COMMAND : git branch -d <name>
+PURPOSE : Safely delete branch that has already been merged
+EXAMPLE : git branch -d feature/sensors
+----------------------------------------
+
+--- [ MERGING ] ---
+COMMAND : git merge <feature-branch>
+PURPOSE : Merge feature branch commits into currently checked-out branch
+EXAMPLE : git merge feature/sensors
+----------------------------------------
+
+--- [ MERGE CONFLICTS ] ---
+COMMAND : nano <conflicted-file>
+PURPOSE : Edit file showing <<<<<<< HEAD ... ======= ... >>>>>>> markers
+EXAMPLE : nano main.c
+----------------------------------------
+COMMAND : git add <resolved-file>
+PURPOSE : Mark conflicted file as successfully resolved
+EXAMPLE : git add main.c
+----------------------------------------
+COMMAND : git commit
+PURPOSE : Finalize merge commit after resolving conflict markers
+EXAMPLE : git commit
+----------------------------------------
+
+--- [ GITHUB SSH AUTH ] ---
+COMMAND : cat ~/.ssh/id_ed25519.pub
+PURPOSE : Copy public SSH key to add to GitHub (Settings -> SSH Keys -> New Key)
+EXAMPLE : cat ~/.ssh/id_ed25519.pub
+----------------------------------------
+COMMAND : ssh -T git@github.com
+PURPOSE : Test SSH key authentication to GitHub (type 'yes' on first connection)
+EXAMPLE : ssh -T git@github.com
+----------------------------------------
+
+--- [ REMOTE SYNC ] ---
+COMMAND : git remote add origin <url>
+PURPOSE : Associate local repository with remote GitHub repository URL
+EXAMPLE : git remote add origin git@github.com:<user>/robot.git
+----------------------------------------
+COMMAND : git remote -v
+PURPOSE : Display verified fetch and push URLs for remote repository
+EXAMPLE : git remote -v
+----------------------------------------
+COMMAND : git branch -M main
+PURPOSE : Rename current branch to 'main' for remote consistency
+EXAMPLE : git branch -M main
+----------------------------------------
+COMMAND : git push -u origin main
+PURPOSE : Push local main to remote origin and set upstream tracking (-u)
+EXAMPLE : git push -u origin main
+----------------------------------------
+COMMAND : git push
+PURPOSE : Push commits to tracked upstream remote branch
+EXAMPLE : git push
+----------------------------------------
+COMMAND : git clone <url>
+PURPOSE : Clone complete remote GitHub repository and full history into new directory
+EXAMPLE : git clone git@github.com:<user>/robot.git
+----------------------------------------
+COMMAND : git pull
+PURPOSE : Fetch latest commits from remote tracking branch and merge into local branch
+EXAMPLE : git pull
+----------------------------------------
+
+================================================================================
+SESSION 3 TEAM PR LOOP & MERGE CONFLICT LAB
+================================================================================
+A. 6-Step Open Source GitHub PR Loop:
+   1. Fork: Click Fork on GitHub to create your own copy of the project repository.
+   2. Clone YOUR fork: git clone git@github.com:<your-username>/<repo>.git
+   3. Branch: git switch -c feat/telemetry-patch
+   4. Commit & Push: git add . && git commit -m "feat: add sensor loop" && git push -u origin feat/telemetry-patch
+   5. Open PR: On GitHub, click 'Compare & pull request' proposing your branch to upstream.
+   6. Review & Merge: Maintainers review diff, automated CI runs, and branch merges to main.
+
+B. Merge Conflict Lab Workflow (In 8 Steps):
+   1. git init robot && cd robot
+   2. Create main.c with 'int baud = 9600;' in nano -> git add main.c && git commit -m "feat: init"
+   3. git switch -c feature/baud -> Edit main.c to 'int baud = 115200;' -> git commit -am "feat: fast"
+   4. git switch main -> Edit main.c to 'int baud = 57600;' -> git commit -am "feat: slow"
+   5. git merge feature/baud -> Git warns: CONFLICT in main.c, Automatic merge failed.
+   6. nano main.c -> Notice <<<<<<< HEAD, =======, >>>>>>> feature/baud markers.
+   7. Keep desired value ('int baud = 115200;'), delete marker lines, save and exit nano.
+   8. git add main.c && git commit -> git log --oneline --graph to see diamond merge!
+
+================================================================================
+KEEP THE SPARK ALIVE · https://github.com/Wameeedh
+================================================================================

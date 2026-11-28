@@ -1,0 +1,214 @@
+================================================================================
+SESSION 1: LINUX ARCHITECTURE & TERMINAL MASTERY
+WAMEEDH Linux Workshop V2.0 · Foundation Track
+WAMEEDH Scientific Club · IGEE Boumerdes · Engineering Excellence
+================================================================================
+
+
+--- [ SYSTEM INFORMATION ] ---
+COMMAND : uname -srmo
+PURPOSE : Print kernel name, release, machine architecture, and OS
+EXAMPLE : uname -srmo
+----------------------------------------
+COMMAND : whoami
+PURPOSE : Print current effective username
+EXAMPLE : whoami
+----------------------------------------
+COMMAND : hostname
+PURPOSE : Print system network identifier
+EXAMPLE : hostname
+----------------------------------------
+
+--- [ DIRECTORY NAVIGATION ] ---
+COMMAND : pwd
+PURPOSE : Print working directory (absolute path)
+EXAMPLE : pwd
+----------------------------------------
+COMMAND : ls
+PURPOSE : List directory contents
+EXAMPLE : ls
+----------------------------------------
+COMMAND : ls -l
+PURPOSE : Long format listing (permissions, owner, size, date)
+EXAMPLE : ls -l
+----------------------------------------
+COMMAND : ls -a
+PURPOSE : List all entries including hidden files (starting with .)
+EXAMPLE : ls -a
+----------------------------------------
+COMMAND : ls -lh
+PURPOSE : Long listing with human-readable file sizes (K, M, G)
+EXAMPLE : ls -lh
+----------------------------------------
+COMMAND : ls /
+PURPOSE : Inspect root directory of the Linux filesystem
+EXAMPLE : ls /
+----------------------------------------
+COMMAND : cd <dir>
+PURPOSE : Change current working directory to specified path
+EXAMPLE : cd projects/robot
+----------------------------------------
+COMMAND : cd ..
+PURPOSE : Navigate up one level to parent directory
+EXAMPLE : cd ..
+----------------------------------------
+COMMAND : cd ~
+PURPOSE : Navigate to current user's home directory (/home/wameedh)
+EXAMPLE : cd ~
+----------------------------------------
+COMMAND : cd -
+PURPOSE : Jump back to previous working directory
+EXAMPLE : cd -
+----------------------------------------
+
+--- [ FILE & FOLDER SURGERY ] ---
+COMMAND : touch <file>
+PURPOSE : Create empty file or update existing file timestamp
+EXAMPLE : touch main.c README.md
+----------------------------------------
+COMMAND : mkdir <dir>
+PURPOSE : Create a new directory
+EXAMPLE : mkdir project
+----------------------------------------
+COMMAND : mkdir -p <path>
+PURPOSE : Create parent and nested subdirectories recursively
+EXAMPLE : mkdir -p app/src/core
+----------------------------------------
+COMMAND : cp <src> <dst>
+PURPOSE : Copy file from source to destination
+EXAMPLE : cp config.txt config.bak
+----------------------------------------
+COMMAND : cp -r <src> <dst>
+PURPOSE : Recursively copy entire folder and its contents
+EXAMPLE : cp -r src/ backup/
+----------------------------------------
+COMMAND : mv <src> <dst>
+PURPOSE : Move or rename file or directory
+EXAMPLE : mv old.txt new.txt
+----------------------------------------
+COMMAND : rm <file>
+PURPOSE : Permanently delete file (unrecoverable)
+EXAMPLE : rm temp.txt
+----------------------------------------
+COMMAND : rm -r <dir>
+PURPOSE : Recursively delete directory and its contents
+EXAMPLE : rm -r build/
+----------------------------------------
+COMMAND : rm -ri <dir>
+PURPOSE : Safe interactive recursive delete with prompt for each file
+EXAMPLE : rm -ri old_data/
+----------------------------------------
+
+--- [ READING FILES ] ---
+COMMAND : cat <file>
+PURPOSE : Concatenate and display entire file content to terminal
+EXAMPLE : cat /etc/os-release
+----------------------------------------
+COMMAND : head -n <N> <file>
+PURPOSE : Display the first N lines of a file
+EXAMPLE : head -n 5 /etc/passwd
+----------------------------------------
+COMMAND : tail -n <N> <file>
+PURPOSE : Display the last N lines of a file
+EXAMPLE : tail -n 5 /var/log/syslog
+----------------------------------------
+COMMAND : less <file>
+PURPOSE : Interactive scrollable reader (Space=page down, q=quit)
+EXAMPLE : less /etc/services
+----------------------------------------
+
+--- [ TERMINAL EDITOR ] ---
+COMMAND : nano <file>
+PURPOSE : Beginner-friendly terminal text editor (Ctrl+O=save, Ctrl+X=exit)
+EXAMPLE : nano script.sh
+----------------------------------------
+
+--- [ PIPES & FILTERS ] ---
+COMMAND : | (pipe)
+PURPOSE : Feed output of first command as input to next command in memory
+EXAMPLE : command1 | command2
+----------------------------------------
+COMMAND : grep "<pattern>" <file>
+PURPOSE : Search file line-by-line for matching text
+EXAMPLE : grep "wameedh" /etc/passwd
+----------------------------------------
+COMMAND : grep -i "<pattern>"
+PURPOSE : Case-insensitive pattern search
+EXAMPLE : grep -i "error" log.txt
+----------------------------------------
+COMMAND : ps aux | grep <name>
+PURPOSE : Filter active running processes by application name
+EXAMPLE : ps aux | grep firefox
+----------------------------------------
+COMMAND : ls -1 /bin | wc -l
+PURPOSE : Count total installed system utilities in /bin
+EXAMPLE : ls -1 /bin | wc -l
+----------------------------------------
+COMMAND : cat /etc/passwd | cut -d: -f1 | sort | head -n 4
+PURPOSE : Extract usernames, sort alphabetically, and show top 4
+EXAMPLE : cat /etc/passwd | cut -d: -f1 | sort | head -n 4
+----------------------------------------
+
+--- [ PERMISSIONS ] ---
+COMMAND : chmod 755 <file/dir>
+PURPOSE : Set permissions: Owner rwx (7), Group r-x (5), Others r-x (5)
+EXAMPLE : chmod 755 sys_check.sh
+----------------------------------------
+COMMAND : chmod 644 <file>
+PURPOSE : Set permissions: Owner rw- (6), Group r-- (4), Others r-- (4)
+EXAMPLE : chmod 644 document.txt
+----------------------------------------
+COMMAND : chmod +x <script.sh>
+PURPOSE : Add execute permission for everyone
+EXAMPLE : chmod +x sys_check.sh
+----------------------------------------
+COMMAND : chown <user>:<group> <file>
+PURPOSE : Change file ownership (requires root privileges with sudo)
+EXAMPLE : sudo chown wameedh:wameedh file.txt
+----------------------------------------
+
+--- [ PACKAGE MANAGEMENT ] ---
+COMMAND : sudo apt update
+PURPOSE : Ubuntu/Debian: Synchronize package index from repositories
+EXAMPLE : sudo apt update
+----------------------------------------
+COMMAND : sudo apt install -y <pkg>
+PURPOSE : Ubuntu/Debian: Download and install software package
+EXAMPLE : sudo apt install -y htop tree
+----------------------------------------
+COMMAND : sudo apt remove <pkg>
+PURPOSE : Ubuntu/Debian: Uninstall software package
+EXAMPLE : sudo apt remove htop
+----------------------------------------
+COMMAND : sudo pacman -Syu
+PURPOSE : Arch/CachyOS: Refresh databases and update entire system
+EXAMPLE : sudo pacman -Syu
+----------------------------------------
+COMMAND : sudo pacman -S <pkg>
+PURPOSE : Arch/CachyOS: Install software package
+EXAMPLE : sudo pacman -S htop tree
+----------------------------------------
+COMMAND : sudo dnf install <pkg>
+PURPOSE : Fedora: Install software package
+EXAMPLE : sudo dnf install htop tree
+----------------------------------------
+
+================================================================================
+SESSION 1 HANDS-ON LAB: DIAGNOSTIC SHELL SCRIPT (ZERO REDIRECTION)
+================================================================================
+1. Create lab folder: mkdir -p ~/wameedh_lab/bin && cd ~/wameedh_lab/bin
+2. Open text editor: nano sys_check.sh
+3. Type the following script directly in nano:
+   #!/bin/bash
+   echo "=== WAMEEDH SYSTEM TELEMETRY ==="
+   uname -srmo
+   uptime
+   free -h
+   df -h /
+4. Save and exit nano: Press Ctrl+O, press Enter, then press Ctrl+X
+5. Grant execute permission: chmod +x sys_check.sh
+6. Run the script: ./sys_check.sh
+
+================================================================================
+KEEP THE SPARK ALIVE · https://github.com/Wameeedh
+================================================================================

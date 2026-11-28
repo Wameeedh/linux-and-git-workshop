@@ -1,0 +1,187 @@
+================================================================================
+SESSION 3: GIT, GITHUB & COLLABORATIVE ENGINEERING
+WAMEEDH Linux Workshop V2.0 · Collaboration Track
+WAMEEDH Scientific Club · IGEE Boumerdes · Engineering Excellence
+================================================================================
+
+
+--- [ IDENTITY SETUP ] ---
+COMMAND : git config --global user.name "<Name>"
+PURPOSE : Set committer author name recorded in all future snapshots
+EXAMPLE : git config --global user.name "Your Name"
+----------------------------------------
+COMMAND : git config --global user.email "<email>"
+PURPOSE : Set committer email (must match your GitHub registered email)
+EXAMPLE : git config --global user.email "you@example.com"
+----------------------------------------
+COMMAND : git config --global init.defaultBranch main
+PURPOSE : Set initial branch name to modern standard 'main'
+EXAMPLE : git config --global init.defaultBranch main
+----------------------------------------
+COMMAND : git config --list
+PURPOSE : Inspect all globally and locally configured Git settings
+EXAMPLE : git config --list
+----------------------------------------
+
+--- [ REPO INITIALIZATION ] ---
+COMMAND : git init
+PURPOSE : Initialize new empty Git repository in current directory (creates hidden .git/)
+EXAMPLE : git init
+----------------------------------------
+
+--- [ REPO STATUS ] ---
+COMMAND : git status
+PURPOSE : Display state of working tree: untracked, modified, and staged files
+EXAMPLE : git status
+----------------------------------------
+
+--- [ STAGING AREA ] ---
+COMMAND : git add <file>
+PURPOSE : Stage specific modified or new file for next snapshot
+EXAMPLE : git add main.c
+----------------------------------------
+COMMAND : git add .
+PURPOSE : Stage all changes and new files across entire repository
+EXAMPLE : git add .
+----------------------------------------
+
+--- [ COMMITS ] ---
+COMMAND : git commit -m "<message>"
+PURPOSE : Record staged snapshot with descriptive commit message (feat, fix, docs)
+EXAMPLE : git commit -m "feat: initial scaffolding"
+----------------------------------------
+COMMAND : git commit -am "<message>"
+PURPOSE : Shortcut: Stage all modified tracked files and commit in one step
+EXAMPLE : git commit -am "fix: calibrate sensor threshold"
+----------------------------------------
+
+--- [ HISTORY INSPECTION ] ---
+COMMAND : git log
+PURPOSE : Show full chronological commit history with author, date, and commit SHA
+EXAMPLE : git log
+----------------------------------------
+COMMAND : git log --oneline
+PURPOSE : Compact commit history displaying 7-character short SHA and message
+EXAMPLE : git log --oneline
+----------------------------------------
+COMMAND : git log --oneline --graph --all
+PURPOSE : Visualize ASCII branching, merging, and commit ancestry tree
+EXAMPLE : git log --oneline --graph --all
+----------------------------------------
+
+--- [ DIFF INSPECTION ] ---
+COMMAND : git diff
+PURPOSE : Show exact unstaged line-by-line differences in working directory
+EXAMPLE : git diff
+----------------------------------------
+COMMAND : git diff --staged
+PURPOSE : Show differences staged for next commit against last snapshot
+EXAMPLE : git diff --staged
+----------------------------------------
+
+--- [ BRANCHING ] ---
+COMMAND : git branch
+PURPOSE : List all local branches (* indicates currently checked-out branch)
+EXAMPLE : git branch
+----------------------------------------
+COMMAND : git branch <name>
+PURPOSE : Create new branch pointing to current commit without switching to it
+EXAMPLE : git branch feature/motor
+----------------------------------------
+COMMAND : git switch <name>
+PURPOSE : Switch to existing branch (modern replacement for git checkout)
+EXAMPLE : git switch main
+----------------------------------------
+COMMAND : git switch -c <name>
+PURPOSE : Create new branch and switch to it immediately
+EXAMPLE : git switch -c feature/sensors
+----------------------------------------
+COMMAND : git branch -d <name>
+PURPOSE : Safely delete branch that has already been merged
+EXAMPLE : git branch -d feature/sensors
+----------------------------------------
+
+--- [ MERGING ] ---
+COMMAND : git merge <feature-branch>
+PURPOSE : Merge feature branch commits into currently checked-out branch
+EXAMPLE : git merge feature/sensors
+----------------------------------------
+
+--- [ MERGE CONFLICTS ] ---
+COMMAND : nano <conflicted-file>
+PURPOSE : Edit file showing <<<<<<< HEAD ... ======= ... >>>>>>> markers
+EXAMPLE : nano main.c
+----------------------------------------
+COMMAND : git add <resolved-file>
+PURPOSE : Mark conflicted file as successfully resolved
+EXAMPLE : git add main.c
+----------------------------------------
+COMMAND : git commit
+PURPOSE : Finalize merge commit after resolving conflict markers
+EXAMPLE : git commit
+----------------------------------------
+
+--- [ GITHUB SSH AUTH ] ---
+COMMAND : cat ~/.ssh/id_ed25519.pub
+PURPOSE : Copy public SSH key to add to GitHub (Settings -> SSH Keys -> New Key)
+EXAMPLE : cat ~/.ssh/id_ed25519.pub
+----------------------------------------
+COMMAND : ssh -T git@github.com
+PURPOSE : Test SSH key authentication to GitHub (type 'yes' on first connection)
+EXAMPLE : ssh -T git@github.com
+----------------------------------------
+
+--- [ REMOTE SYNC ] ---
+COMMAND : git remote add origin <url>
+PURPOSE : Associate local repository with remote GitHub repository URL
+EXAMPLE : git remote add origin git@github.com:<user>/robot.git
+----------------------------------------
+COMMAND : git remote -v
+PURPOSE : Display verified fetch and push URLs for remote repository
+EXAMPLE : git remote -v
+----------------------------------------
+COMMAND : git branch -M main
+PURPOSE : Rename current branch to 'main' for remote consistency
+EXAMPLE : git branch -M main
+----------------------------------------
+COMMAND : git push -u origin main
+PURPOSE : Push local main to remote origin and set upstream tracking (-u)
+EXAMPLE : git push -u origin main
+----------------------------------------
+COMMAND : git push
+PURPOSE : Push commits to tracked upstream remote branch
+EXAMPLE : git push
+----------------------------------------
+COMMAND : git clone <url>
+PURPOSE : Clone complete remote GitHub repository and full history into new directory
+EXAMPLE : git clone git@github.com:<user>/robot.git
+----------------------------------------
+COMMAND : git pull
+PURPOSE : Fetch latest commits from remote tracking branch and merge into local branch
+EXAMPLE : git pull
+----------------------------------------
+
+================================================================================
+SESSION 3 TEAM PR LOOP & MERGE CONFLICT LAB
+================================================================================
+A. 6-Step Open Source GitHub PR Loop:
+   1. Fork: Click Fork on GitHub to create your own copy of the project repository.
+   2. Clone YOUR fork: git clone git@github.com:<your-username>/<repo>.git
+   3. Branch: git switch -c feat/telemetry-patch
+   4. Commit & Push: git add . && git commit -m "feat: add sensor loop" && git push -u origin feat/telemetry-patch
+   5. Open PR: On GitHub, click 'Compare & pull request' proposing your branch to upstream.
+   6. Review & Merge: Maintainers review diff, automated CI runs, and branch merges to main.
+
+B. Merge Conflict Lab Workflow (In 8 Steps):
+   1. git init robot && cd robot
+   2. Create main.c with 'int baud = 9600;' in nano -> git add main.c && git commit -m "feat: init"
+   3. git switch -c feature/baud -> Edit main.c to 'int baud = 115200;' -> git commit -am "feat: fast"
+   4. git switch main -> Edit main.c to 'int baud = 57600;' -> git commit -am "feat: slow"
+   5. git merge feature/baud -> Git warns: CONFLICT in main.c, Automatic merge failed.
+   6. nano main.c -> Notice <<<<<<< HEAD, =======, >>>>>>> feature/baud markers.
+   7. Keep desired value ('int baud = 115200;'), delete marker lines, save and exit nano.
+   8. git add main.c && git commit -> git log --oneline --graph to see diamond merge!
+
+================================================================================
+KEEP THE SPARK ALIVE · https://github.com/Wameeedh
+================================================================================

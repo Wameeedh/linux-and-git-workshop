@@ -1,0 +1,178 @@
+================================================================================
+SESSION 2: NETWORKING, REMOTE SSH & PHONE MISSIONS
+WAMEEDH Linux Workshop V2.0 · Infrastructure Track
+WAMEEDH Scientific Club · IGEE Boumerdes · Engineering Excellence
+================================================================================
+
+
+--- [ NETWORK INSPECTION ] ---
+COMMAND : ip a
+PURPOSE : Display all network interfaces, link status, and assigned IPv4 addresses
+EXAMPLE : ip a (look at wlan0 / eth0)
+----------------------------------------
+COMMAND : ip route
+PURPOSE : Display kernel routing table and identify default gateway (after 'default via')
+EXAMPLE : ip route
+----------------------------------------
+
+--- [ NETWORK DIAGNOSTICS ] ---
+COMMAND : ping -c 3 127.0.0.1
+PURPOSE : Ping Ladder Step 1: Test local loopback / kernel TCP/IP stack
+EXAMPLE : ping -c 3 127.0.0.1
+----------------------------------------
+COMMAND : ping -c 3 <gateway>
+PURPOSE : Ping Ladder Step 2: Test connection to Wi-Fi router / phone hotspot
+EXAMPLE : ping -c 3 192.168.43.1
+----------------------------------------
+COMMAND : ping -c 3 8.8.8.8
+PURPOSE : Ping Ladder Step 3: Test internet routing / IP transit without DNS
+EXAMPLE : ping -c 3 8.8.8.8
+----------------------------------------
+COMMAND : ping -c 3 google.com
+PURPOSE : Ping Ladder Step 4: Test end-to-end domain name resolution
+EXAMPLE : ping -c 3 google.com
+----------------------------------------
+
+--- [ DNS RESOLUTION ] ---
+COMMAND : nslookup <domain>
+PURPOSE : Query DNS nameserver for IP address associated with hostname
+EXAMPLE : nslookup google.com
+----------------------------------------
+COMMAND : dig <domain>
+PURPOSE : Detailed DNS query tool displaying full answer section and TTL
+EXAMPLE : dig google.com
+----------------------------------------
+
+--- [ WEB SERVER ] ---
+COMMAND : python3 -m http.server 8000
+PURPOSE : Launch instant HTTP web server on port 8000 serving current directory
+EXAMPLE : python3 -m http.server 8000
+----------------------------------------
+COMMAND : Browser: http://localhost:8000
+PURPOSE : Access local Python web server from laptop browser
+EXAMPLE : http://localhost:8000
+----------------------------------------
+COMMAND : Browser: http://<laptop-ip>:8000
+PURPOSE : Access laptop Python web server from phone browser over hotspot
+EXAMPLE : http://192.168.43.50:8000
+----------------------------------------
+
+--- [ SSH SETUP (UBUNTU/DEBIAN) ] ---
+COMMAND : sudo apt install -y openssh-server
+PURPOSE : Install OpenSSH server daemon on laptop
+EXAMPLE : sudo apt install -y openssh-server
+----------------------------------------
+COMMAND : sudo systemctl status ssh
+PURPOSE : Verify SSH server daemon service is active and running
+EXAMPLE : sudo systemctl status ssh
+----------------------------------------
+
+--- [ SSH SETUP (ARCH/CACHYOS) ] ---
+COMMAND : sudo pacman -S --needed openssh
+PURPOSE : Install OpenSSH on Arch Linux / CachyOS
+EXAMPLE : sudo pacman -S --needed openssh
+----------------------------------------
+COMMAND : sudo systemctl enable --now sshd
+PURPOSE : Enable and immediately start SSH service on Arch
+EXAMPLE : sudo systemctl enable --now sshd
+----------------------------------------
+
+--- [ SSH SETUP (TERMUX PHONE) ] ---
+COMMAND : pkg install openssh
+PURPOSE : Install OpenSSH client and tools inside Android Termux
+EXAMPLE : pkg install openssh
+----------------------------------------
+
+--- [ SSH REMOTE LOGIN ] ---
+COMMAND : ssh <user>@<ip>
+PURPOSE : Connect to remote Linux system over encrypted port 22
+EXAMPLE : ssh wameedh@192.168.43.50
+----------------------------------------
+COMMAND : yes (first-time prompt)
+PURPOSE : Type full word 'yes' when prompted to accept remote host ECDSA/ED25519 fingerprint
+EXAMPLE : yes
+----------------------------------------
+COMMAND : exit
+PURPOSE : Close and terminate remote SSH session
+EXAMPLE : exit
+----------------------------------------
+
+--- [ SSH KEY AUTHENTICATION ] ---
+COMMAND : ssh-keygen -t ed25519
+PURPOSE : Generate modern, tamper-resistant 256-bit Ed25519 SSH key pair
+EXAMPLE : ssh-keygen -t ed25519
+----------------------------------------
+COMMAND : cat ~/.ssh/id_ed25519.pub
+PURPOSE : Print public key text (safe to share; copy to remote authorized_keys)
+EXAMPLE : cat ~/.ssh/id_ed25519.pub
+----------------------------------------
+COMMAND : ssh-copy-id <user>@<ip>
+PURPOSE : Append public key to remote host's ~/.ssh/authorized_keys file
+EXAMPLE : ssh-copy-id wameedh@192.168.43.50
+----------------------------------------
+
+--- [ PHONE MISSION 1 ] ---
+COMMAND : ssh <user>@<laptop-ip>
+PURPOSE : Open interactive remote shell on laptop from phone
+EXAMPLE : ssh wameedh@192.168.43.50
+----------------------------------------
+COMMAND : uptime
+PURPOSE : Check laptop uptime and load average over phone SSH session
+EXAMPLE : uptime
+----------------------------------------
+COMMAND : ./wameedh_lab/bin/sys_check.sh
+PURPOSE : Run Session 1 diagnostic script remotely from phone
+EXAMPLE : ./wameedh_lab/bin/sys_check.sh
+----------------------------------------
+
+--- [ PHONE MISSION 2 ] ---
+COMMAND : ssh <user>@<ip> 'espeak-ng "Hello from my phone"'
+PURPOSE : Make laptop speak text out loud from phone (single quotes protect speech string)
+EXAMPLE : ssh wameedh@192.168.43.50 'espeak-ng "Hello from my phone"'
+----------------------------------------
+COMMAND : ssh <user>@<ip> 'notify-send "Message from my phone"'
+PURPOSE : Display desktop GUI notification on laptop from phone
+EXAMPLE : ssh wameedh@192.168.43.50 'notify-send "Message from my phone"'
+----------------------------------------
+COMMAND : ssh <user>@<ip> 'espeak-ng "..." && notify-send "..."'
+PURPOSE : Execute chained speech and GUI notification together on laptop
+EXAMPLE : ssh wameedh@192.168.43.50 'espeak-ng "Wameedh" && notify-send "Complete"'
+----------------------------------------
+
+--- [ PHONE MISSION 3 ] ---
+COMMAND : ssh <partner>@<ip> 'espeak-ng "..." && notify-send "..."'
+PURPOSE : Peer challenge: Remote control partner's laptop from your phone
+EXAMPLE : ssh student@192.168.43.51 'espeak-ng "Hello, I am Ayoub" && notify-send "Done"'
+----------------------------------------
+
+--- [ PHONE MISSION BONUS ] ---
+COMMAND : ssh <user>@<ip> 'figlet WAMEEDH'
+PURPOSE : Print large ASCII banner text on phone
+EXAMPLE : ssh wameedh@192.168.43.50 'figlet WAMEEDH'
+----------------------------------------
+COMMAND : ssh <user>@<ip> 'cowsay "SSH works over the air"'
+PURPOSE : Print talking cow ASCII banner
+EXAMPLE : ssh wameedh@192.168.43.50 'cowsay "SSH works"'
+----------------------------------------
+COMMAND : ssh -t <user>@<ip> sl
+PURPOSE : Run full-screen steam locomotive animation (-t allocates pseudo-terminal BEFORE host)
+EXAMPLE : ssh -t wameedh@192.168.43.50 sl
+----------------------------------------
+COMMAND : ssh -t <user>@<ip> htop
+PURPOSE : Live interactive CPU & memory telemetry monitor on phone (-t required, q to quit)
+EXAMPLE : ssh -t wameedh@192.168.43.50 htop
+----------------------------------------
+
+================================================================================
+SESSION 2 RULES & SETUP: PHONE MOBILE HOTSPOT SSH
+================================================================================
+1. Network Setup: Turn on Mobile Hotspot on phone. Laptop connects ONLY to this hotspot.
+2. Identify Coordinates: On laptop, run 'ip a' to find laptop IP (e.g., 192.168.43.x or 172.20.10.x).
+3. Gateway Check: Run 'ip route' - the IP after 'default via' is your phone.
+4. Pre-requisite packages: sudo apt install -y openssh-server espeak-ng cowsay figlet libnotify-bin sl htop
+5. Quoting Rule: Always wrap remote commands in OUTER single quotes: 'espeak-ng "..."'.
+6. Safety Rule: Only run commands on your own or authorized partner's laptop. Never run shutdown/reboot/rm.
+
+================================================================================
+KEEP THE SPARK ALIVE · https://github.com/Wameeedh
+================================================================================
