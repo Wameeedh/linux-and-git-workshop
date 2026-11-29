@@ -9,7 +9,8 @@ Welcome to the official repository for the **WAMEEDH Linux & Git Workshop** — 
 1. **Set up your environment** → Read [getting-started/PREREQUISITES.md](getting-started/PREREQUISITES.md) (works on any Linux distro or Windows via WSL).
 2. **Follow the sessions** → Download the **Slides (PDF)** and keep the **Commands Cheatsheet (PDF / TXT)** open while practicing.
 3. **Complete the hands-on tasks** → Test your skills with the exercises in [projects/](projects/).
-4. **Keep learning** → Follow the [Detailed Linux & Git Learning Roadmap](resources/LINUX_ROADMAP.md).
+4. **Go deeper** → Read the [Deep Guides](docs/) and work through the [Self-Learning Path](self-learning/).
+5. **Keep learning** → Follow the [Detailed Linux & Git Learning Roadmap](resources/LINUX_ROADMAP.md).
 
 ---
 
@@ -22,6 +23,25 @@ Welcome to the official repository for the **WAMEEDH Linux & Git Workshop** — 
 | **Session 03** | [Git, GitHub & Collaborative Engineering](sessions/session-03-git-github/) | [PDF](sessions/session-03-git-github/WAMEEDH_Meet_Linux_Session_03.pdf) | [PDF](sessions/session-03-git-github/WAMEEDH_Session_03_Cheatsheet.pdf) | [TXT](sessions/session-03-git-github/session03_commands_cheatsheet.txt) | [Task 03](projects/task-03-git-collaboration-mission.md) |
 
 > **Capstone Mini-Project:** Build your own [Personal Linux Toolbox Script](projects/final-project-linux-toolbox.md) combining Bash scripting, permissions, networking, and Git.
+
+---
+
+## Deep Guides
+
+Detailed reference documents that go far beyond the session slides — read them alongside the tasks or whenever you get stuck.
+
+| Guide | What you'll learn |
+| :--- | :--- |
+| [How to Use the Terminal](docs/how-to-use-the-terminal.md) | Command anatomy, `man` pages, navigation, pipes, keyboard shortcuts, getting help |
+| [Linux Filesystem](docs/linux-filesystem-guide.md) | Full FHS directory tree, hidden files, permissions (`chmod` / `chown`), disk usage |
+| [SSH Guide](docs/ssh-guide.md) | Server setup, key-based auth (`ssh-keygen`, `ssh-copy-id`), `scp` / `rsync`, `~/.ssh/config` |
+| [Git Workflow Guide](docs/git-workflow-guide.md) | Core loop, commit conventions, branching, merge conflicts, remotes, undoing things |
+
+---
+
+## Self-Learning Path
+
+Can't attend a session or want to go further on your own? Work through the structured modules in [self-learning/](self-learning/) — each module has a reading link, hands-on exercises, and a mini-project to prove you've got it.
 
 ---
 
@@ -43,7 +63,9 @@ linux-and-git-workshop/
 │   ├── session-01-meet-linux/
 │   ├── session-02-networking-ssh/
 │   └── session-03-git-github/
+├── docs/                      # Deep reference guides (terminal, filesystem, SSH, Git)
 ├── projects/                  # Hands-on session tasks & capstone mini-project
+├── self-learning/             # Independent study modules with exercises
 ├── resources/                 # Detailed roadmap, combined cheatsheet, FAQ & links
 ├── CONTRIBUTING.md            # How to contribute and improve the resources
 └── LICENSE                    # Usage and distribution permissions

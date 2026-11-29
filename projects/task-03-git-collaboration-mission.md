@@ -1,55 +1,151 @@
-# Task 03 — Git & GitHub Collaboration Mission (Session 03)
+# Task 03 — Git & GitHub Collaboration Mission
 
-**Goal:** Practice the full Git lifecycle: local commits, `.gitignore`, branching, resolving a merge conflict, and opening a Pull Request on GitHub.
+> **Attempt independently first.** Use `man git-<command>` or the [Session 03 Cheatsheet](../sessions/session-03-git-github/session03_commands_cheatsheet.txt) if you need a flag reminder.
+
+**Session:** 03 — Git, GitHub & Collaborative Engineering · **Difficulty:** Beginner–Intermediate
 
 ---
 
-## Part 1: Local Repo & `.gitignore`
+## Goal
+
+Practice the full Git lifecycle: local commits, `.gitignore`, branching, resolving a merge conflict, and opening a Pull Request on GitHub.
+
+## Requirements
+
+- Complete every part in order.
+- Do not look at someone else's solution before finishing each part yourself.
+- Verify your work using the **Verification Checklist** at the end.
+
+---
+
+## Part 1 — Identity & Local Repo
 
 1. Confirm your Git identity is set:
    ```bash
    git config --global user.name
    git config --global user.email
    ```
-2. Create a new folder `~/git-mission`, initialize a repo (`git init`), and make sure your default branch is `main`.
-3. Create a `.gitignore` file that ignores `*.log` and `.env`, then create `app.py`, `debug.log`, and `.env`.
-4. Run `git status` — confirm `debug.log` and `.env` are **ignored** and do not show up as untracked.
-5. Stage and commit `.gitignore` and `app.py`:
+   If either is empty, set it:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   git config --global init.defaultBranch main
+   ```
+
+2. Create a new project folder and initialize a Git repository:
+   ```bash
+   mkdir ~/git-mission && cd ~/git-mission
+   git init
+   ```
+
+---
+
+## Part 2 — `.gitignore` & First Commit
+
+3. Create a `.gitignore` that ignores `*.log` and `.env`:
+   ```bash
+   echo "*.log" > .gitignore
+   echo ".env" >> .gitignore
+   ```
+
+4. Create some files:
+   ```bash
+   touch app.py debug.log .env
+   ```
+
+5. Run `git status` and confirm `debug.log` and `.env` are **not** listed as untracked.
+
+6. Stage and commit only the tracked files:
    ```bash
    git add .gitignore app.py
    git commit -m "feat: initialize project with gitignore"
    ```
 
-## Part 2: Branching & Resolving a Merge Conflict
+---
 
-6. Create and switch to a branch `feature-greeting`:
+## Part 3 — Branching & Merge Conflict
+
+7. Create and switch to a new branch:
    ```bash
    git switch -c feature-greeting
    ```
-7. Edit line 1 of `app.py` to `print("Hello from feature-greeting")` and commit it.
-8. Switch back to `main` (`git switch main`), edit line 1 of `app.py` to `print("Hello from main")`, and commit it.
-9. Merge `feature-greeting` into `main`:
+
+8. Edit `app.py` — add this line and commit:
    ```bash
-   git merge feature-greeting
+   echo 'print("Hello from feature-greeting")' > app.py
+   git commit -am "feat: add greeting from feature branch"
    ```
-10. Git will report a **merge conflict** in `app.py`. Open `app.py`, remove the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`), keep the final version you want, then run:
+
+9. Switch back to `main` and make a conflicting change:
+   ```bash
+   git switch main
+   echo 'print("Hello from main")' > app.py
+   git commit -am "feat: add greeting from main"
+   ```
+
+10. Merge `feature-greeting` into `main` — this will cause a conflict:
+    ```bash
+    git merge feature-greeting
+    ```
+
+11. Open `app.py`, resolve the conflict (remove the `<<<<<<<`, `=======`, `>>>>>>>` markers, keep the version you want), then:
     ```bash
     git add app.py
     git commit -m "merge: resolve greeting conflict"
     ```
-11. Inspect your history with `git log --oneline --graph --all`.
 
-## Part 3: Push to GitHub & Open a Pull Request
-
-12. Create an empty repository on GitHub (e.g., `linux-workshop-mission`), link it as `origin`, and push `main`:
+12. Inspect your full history:
     ```bash
-    git remote add origin <your-repo-url>
+    git log --oneline --graph --all
+    ```
+
+---
+
+## Part 4 — Push to GitHub & Pull Request
+
+13. Create an empty repository on GitHub (e.g., `linux-workshop-mission`) with no README.
+
+14. Link it and push:
+    ```bash
+    git remote add origin git@github.com:<your-username>/linux-workshop-mission.git
     git push -u origin main
     ```
-13. Create a new branch `docs-readme`, add a `README.md`, commit, push (`git push -u origin docs-readme`), and open a **Pull Request** on GitHub, then merge it!
+
+15. Create a new branch, add a `README.md`, and open a Pull Request:
+    ```bash
+    git switch -c docs-readme
+    echo "# Linux Workshop Mission" > README.md
+    git add README.md
+    git commit -m "docs: add project README"
+    git push -u origin docs-readme
+    ```
+    Go to GitHub and open a PR from `docs-readme` → `main`, then merge it.
+
+---
 
 ## Verification Checklist
 
-- [ ] `git status` is clean and `debug.log` / `.env` were never committed.
-- [ ] `git log --oneline --graph --all` shows the branch and merge resolution.
-- [ ] Your repository and merged PR are visible on GitHub.
+| Check | Command | Expected Result |
+| :--- | :--- | :--- |
+| `.gitignore` works | `git status` | `debug.log` and `.env` not listed |
+| Merge conflict resolved | `git log --oneline --graph --all` | Shows two branches merging into one |
+| Repo on GitHub | Open in browser | All commits visible on GitHub |
+| PR merged | GitHub PR page | PR shows "Merged" status |
+
+---
+
+## Concepts Practiced
+
+- `git config --global`, `git init`
+- `.gitignore` — ignoring files by pattern
+- `git add`, `git commit`, `git status`, `git diff`
+- `git switch -c` — creating and switching branches
+- Merge conflicts — recognizing, resolving, and completing
+- `git log --oneline --graph --all`
+- `git remote add`, `git push -u`, Pull Requests on GitHub
+
+## Optional Challenge
+
+Add a `docs/` folder with a `notes.md` file to your repo, push it on a new branch, and practice requesting a code review from a partner before merging the PR.
+
+See [docs/git-workflow-guide.md](../docs/git-workflow-guide.md) for commit message conventions and an undo-commands reference.
